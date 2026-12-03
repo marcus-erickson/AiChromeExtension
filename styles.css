@@ -38,6 +38,50 @@
   --notebooklm-neon: #F2F2F2;
 }
 
+:root {
+  color-scheme: dark light;
+}
+
+/* Follow Chrome / OS light mode */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-void: #f2f2f0;
+    --bg-panel: #ffffff;
+    --bg-card: #fafafa;
+    --bg-card-hover: #ffffff;
+
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --text-dim: #b0b0b0;
+    --border-default: #dcdcdc;
+    --border-hover: #bcbcbc;
+
+    /* neons too pale on light bg */
+    --google-neon: #9ab000;
+    --notebooklm-neon: #555555;
+    --chatgpt-neon: #00b82e;
+    --neon-green: #00b82e;
+    --neon-yellow: #9ab000;
+  }
+
+  body .dot-grid {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  }
+
+  body .scanlines {
+    background: none;
+  }
+
+  body .card-desc {
+    color: #3d3d3d;
+  }
+
+  body .more-tools-btn {
+    color: #2a2a2a;
+    border-color: #9a9a9a;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -105,7 +149,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 800px;
+  max-width: 1040px;
   padding: 20px;
   position: relative;
   z-index: 2;
@@ -155,6 +199,17 @@ body {
     0 0 30px rgba(0, 255, 65, 0.15);
 }
 
+@media (prefers-color-scheme: light) {
+  .current-time {
+    color: #1e5c2e;
+    text-shadow: none;
+  }
+
+  .bracket {
+    color: #1e5c2e;
+  }
+}
+
 .current-date {
   font-family: 'Share Tech Mono', monospace;
   font-size: 13px;
@@ -187,8 +242,8 @@ body {
 .title {
   text-align: center;
   font-family: 'Orbitron', monospace;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 32px;
   letter-spacing: 2px;
@@ -302,14 +357,15 @@ body {
 
 .card-name {
   font-family: 'Orbitron', monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .card-desc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
@@ -430,7 +486,7 @@ body {
   border-radius: 2px;
   color: var(--text-secondary);
   font-family: 'Share Tech Mono', monospace;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 3px;
   text-transform: uppercase;
   cursor: pointer;
@@ -556,7 +612,7 @@ body {
   }
 
   .title {
-    font-size: 14px;
+    font-size: 18px;
   }
 
   .ai-card {
@@ -568,7 +624,7 @@ body {
   }
 
   .card-name {
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: 1px;
   }
 }
